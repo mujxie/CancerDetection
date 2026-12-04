@@ -1,0 +1,1 @@
+SYNTHETIC data for practicing R only. 970 simulated cells, 80 simulated genes, 10 simulated patients. Values were generated from a simple model with shared and state-specific effects. They are NOT glioblastoma observations or publishable evidence. Files deliberately imitate SCP393's format for testing the same loader.

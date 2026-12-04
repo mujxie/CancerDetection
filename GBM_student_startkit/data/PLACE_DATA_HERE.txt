@@ -1,0 +1,7 @@
+Place the four original SCP393 Smart-seq2 files here. Do not decompress the expression matrix or rename the files.
+IDHwtGBM.processed.SS2.logTPM.txt.gz
+IDHwt.GBM.Metadata.SS2.txt
+IDHwt.GBM.Hierarchy.SS2.txt
+IDHwt.GBM.MetaModules.tsv
+Source: https://singlecell.broadinstitute.org/single_cell/study/SCP393/single-cell-rna-seq-of-adult-and-pediatric-glioblastoma
+The separate GEO TPM matrix is not used; it is not an independent dataset.

@@ -1,0 +1,18 @@
+# Run on practice data BEFORE full experiments. Uncomment checks as TODOs are completed.
+source('R/01_helpers.R'); source('R/02_student_tasks.R')
+d <- load_data('practice'); stopifnot(identical(dim(d$X),c(80L,970L)),length(unique(d$m$patient))==10L)
+sp <- make_split(d,c('MGH909','MGH910'),'NPC'); stopifnot(!any(d$m$group[sp$train]=='NPC'))
+w <- weights_train(d$m,sp$train,TRUE); stopifnot(abs(sum(w[d$m$y[sp$train]==1])-sum(w[d$m$y[sp$train]==0]))<1e-8)
+cache<-make_cache(d); inp<-rank_inputs(d,sp$train,cache,'NPC'); ix<-rank_genes(abs(inp$pooled),inp$allowed,5)
+mm<-model_matrices(d,sp,ix); stopifnot(max(abs(colMeans(mm$a)))<1e-8)
+p<-fit_ridge(mm,w); stopifnot(length(p)==length(sp$test),all(p>=0 & p<=1))
+# Check score example: gene B is preferred, sign-reversing gene D gets a negative score.
+D <- rbind(A=c(9,.1,.2),B=c(2.5,2.3,2.4),C=c(-2,-3,-2),D=c(5,-2,1))
+# stopifnot(isTRUE(all.equal(unname(state_score(D)),c(.1,2.3,2,-2))))
+# stopifnot(length(student_logistic(mm,w))==length(sp$test))
+# stopifnot(length(l1_rank(d,sp,inp,w,5))==5)
+# stopifnot(length(student_rf(mm,w))==length(sp$test))
+eligible <- which(d$m$group=='Oligodendrocyte' & !d$m$patient %in% c('MGH909','MGH910'))
+# ids <- sample_reference(d$m,eligible,20,'diverse'); stopifnot(length(ids)==20,!anyDuplicated(ids),all(ids %in% d$m$NAME[eligible]),length(unique(d$m$patient[match(ids,d$m$NAME)]))==8)
+# ids <- sample_reference(d$m,eligible,20,'single'); stopifnot(length(ids)==20,!anyDuplicated(ids),all(ids %in% d$m$NAME[eligible]),length(unique(d$m$patient[match(ids,d$m$NAME)]))==1)
+cat('Provided infrastructure checks passed. Uncomment the student checks as you go.\n')
